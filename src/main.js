@@ -1,24 +1,23 @@
-import './style.css'
-import javascriptLogo from './javascript.svg'
-import viteLogo from '/vite.svg'
-import { setupCounter } from './counter.js'
+import './style.css';
+import { initCore } from './core/config.js';
+import { createCube } from './level/cubo.js';
+import { crearNumeroDos } from './level/NumeroDos.js';
+import { createLights } from './level/lights.js';
 
-document.querySelector('#app').innerHTML = `
-  <div>
-    <a href="https://vite.dev" target="_blank">
-      <img src="${viteLogo}" class="logo" alt="Vite logo" />
-    </a>
-    <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank">
-      <img src="${javascriptLogo}" class="logo vanilla" alt="JavaScript logo" />
-    </a>
-    <h1>Hello Vite!</h1>
-    <div class="card">
-      <button id="counter" type="button"></button>
-    </div>
-    <p class="read-the-docs">
-      Click on the Vite logo to learn more
-    </p>
-  </div>
-`
+// Setup
+const canvas = document.querySelector('canvas.webgl');
+const { scene, camera, renderer, controls } = initCore(canvas);
 
-setupCounter(document.querySelector('#counter'))
+crearNumeroDos(scene);
+createCube(scene);
+createLights(scene);
+// Add objects
+
+// Animation Loop
+const tick = () => {
+  controls.update();
+  renderer.render(scene, camera);
+  window.requestAnimationFrame(tick);
+};
+
+tick();
