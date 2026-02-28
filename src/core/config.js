@@ -11,7 +11,7 @@ export const initCore = (canvas) => {
     0.1,
     100,
   );
-  camera.position.z = 3;
+  camera.position.set(-5, 3, 5);
   scene.add(camera);
 
   const controls = new OrbitControls(camera, canvas);

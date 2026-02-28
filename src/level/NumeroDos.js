@@ -1,3 +1,4 @@
+import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 export const crearNumeroDos = (scene) => {
@@ -8,6 +9,9 @@ export const crearNumeroDos = (scene) => {
     (numero) => {
       console.log(numero);
       scene.add(numero.scene.children[0]);
+      // const skeleton = new THREE.SkeletonHelper(numero);
+      // skeleton.visible = true;
+      // scene.add(skeleton);
     },
     () => {
       console.log('progress');
