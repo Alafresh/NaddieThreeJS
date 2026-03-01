@@ -1,20 +1,33 @@
 import './style.css';
 import { initCore } from './core/config.js';
-import { crearNumeroDos } from './level/NumeroDos.js';
+import { crearModelo } from './level/model.js';
 import { createLights } from './level/lights.js';
+import { cargarTexturas } from './core/textureManager.js';
+import * as THREE from 'three';
 
 // Setup
 const canvas = document.querySelector('canvas.webgl');
 const { scene, camera, renderer, controls } = initCore(canvas);
 
-crearNumeroDos(scene);
+let timer = new THREE.Timer();
+timer.connect(document);
+
+const textures = cargarTexturas();
+
+let estadoModelo = crearModelo(scene, textures);
 createLights(scene);
-// Add objects
 
 // Animation Loop
 const tick = () => {
+  timer.update();
+  const dt = timer.getDelta();
   controls.update();
   renderer.render(scene, camera);
+
+  if (estadoModelo.mixer !== null) {
+    estadoModelo.mixer.update(dt);
+  }
+
   window.requestAnimationFrame(tick);
 };
 
