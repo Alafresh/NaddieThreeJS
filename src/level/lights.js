@@ -45,7 +45,7 @@ export const createLights = (scene) => {
   const pointLightHelper = new THREE.PointLightHelper(pointLight, 0.2);
   scene.add(pointLightHelper);
 
-  // * Funciones
+  // * Funciones GUI
   const visibleParams = {
     toggleHemisphereLight: () => {
       hemisphereLight.visible = !hemisphereLight.visible;

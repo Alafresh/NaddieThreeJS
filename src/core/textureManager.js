@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import gui from '../utils/debug';
 
 const textureLoader = new THREE.TextureLoader();
 
@@ -7,16 +8,16 @@ export const cargarTexturas = () => {
 
   const skins = [
     {
-      cara: '/public/Textures/DinoCaraAzul.png',
-      cuerpo: '/public/Textures/DinoCuerpoAzul.png',
+      cara: '/Textures/DinoCaraAzul.png',
+      cuerpo: '/Textures/DinoCuerpoAzul.png',
     },
     {
-      cara: '/public/Textures/DinoCaraCorazones.png',
-      cuerpo: '/public/Textures/DinoCuerpoCorazones.png',
+      cara: '/Textures/DinoCaraCorazones.png',
+      cuerpo: '/Textures/DinoCuerpoCorazones.png',
     },
     {
-      cara: '/public/Textures/DinoCaraEnojado.png',
-      cuerpo: '/public/Textures/DinoCuerpoDorado.png',
+      cara: '/Textures/DinoCaraEnojado.png',
+      cuerpo: '/Textures/DinoCuerpoDorado.png',
     },
   ];
 
