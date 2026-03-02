@@ -1,19 +1,20 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { cargarTexturas } from '../core/textureManager';
 import gui from '../utils/debug';
 
-export const crearModelo = (scene) => {
+export const crearModelo = (scene, texturasDinoShark) => {
   const loader = new GLTFLoader();
 
   const estado = { mixer: null };
 
   const dinoMaterials = { face: null, body: null };
 
-  const misSkins = cargarTexturas();
+  const misSkins = texturasDinoShark;
 
   const faceTextures = misSkins.map((s) => s.face);
   const bodyTextures = misSkins.map((s) => s.body);
+
+  // * Options
 
   const dinoTextureOptions = { Normal: 0, Corazones: 1, Enojado: 2 };
   const dinoAnimationOptions = { Eat: 0, Happy: 1, Idle: 2, Jump: 3, Run: 4 };

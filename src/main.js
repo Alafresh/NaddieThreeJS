@@ -2,7 +2,10 @@ import './style.css';
 import { initCore } from './core/config.js';
 import { crearModelo } from './level/model.js';
 import { createLights } from './level/lights.js';
-import { cargarTexturas } from './core/textureManager.js';
+import {
+  cargarTexturasDinoShark,
+  cargarTexturasSkybox,
+} from './core/textureManager.js';
 import * as THREE from 'three';
 
 // Setup
@@ -12,10 +15,11 @@ const { scene, camera, renderer, controls } = initCore(canvas);
 let timer = new THREE.Timer();
 timer.connect(document);
 
-const textures = cargarTexturas();
+const textures = cargarTexturasDinoShark();
 
 let estadoModelo = crearModelo(scene, textures);
-createLights(scene);
+
+createLights(scene, cargarTexturasSkybox());
 
 // Animation Loop
 const tick = () => {

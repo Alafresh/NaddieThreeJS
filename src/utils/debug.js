@@ -2,7 +2,7 @@ import GUI from 'lil-gui';
 
 const gui = new GUI({
   width: 300,
-  title: 'Controlador De Los Modelos 3D',
+  title: 'Controlador De La Escena',
   closeFolders: true,
 });
 

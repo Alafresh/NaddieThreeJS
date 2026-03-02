@@ -29,5 +29,12 @@ export const initCore = (canvas) => {
     renderer.setSize(sizes.width, sizes.height);
   });
 
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(200, 200),
+    new THREE.MeshPhongMaterial({ color: 0xcbcbcb, depthWrite: false }),
+  );
+  mesh.rotation.x = -Math.PI / 2;
+  scene.add(mesh);
+
   return { scene, camera, renderer, controls };
 };
