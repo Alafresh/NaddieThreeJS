@@ -17,7 +17,7 @@ export const initCore = (canvas) => {
 
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
-  // controls.maxPolarAngle = Math.PI / 2.1;
+  controls.maxPolarAngle = Math.PI / 2.1;
 
   const renderer = new THREE.WebGLRenderer({ canvas });
   renderer.setSize(sizes.width, sizes.height);
