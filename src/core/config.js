@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { cargarTexturasGround } from '../core/textureManager.js';
 
 export const initCore = (canvas) => {
   const scene = new THREE.Scene();
@@ -16,6 +17,7 @@ export const initCore = (canvas) => {
 
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
+  // controls.maxPolarAngle = Math.PI / 2.1;
 
   const renderer = new THREE.WebGLRenderer({ canvas });
   renderer.setSize(sizes.width, sizes.height);
@@ -29,9 +31,18 @@ export const initCore = (canvas) => {
     renderer.setSize(sizes.width, sizes.height);
   });
 
+  const iceTexture = cargarTexturasGround();
+
   const mesh = new THREE.Mesh(
     new THREE.PlaneGeometry(200, 200),
-    new THREE.MeshPhongMaterial({ color: 0xcbcbcb, depthWrite: false }),
+    new THREE.MeshStandardMaterial({
+      map: iceTexture.map,
+      normalMap: iceTexture.normalMap,
+      color: 0xffffff, // Blanco para no oscurecer el hielo
+      depthWrite: false,
+      roughness: 0.1, // Opcional: El hielo suele ser reflectante (valores bajos)
+      metalness: 0.1, // Opcional: Un toque de brillo especular
+    }),
   );
   mesh.rotation.x = -Math.PI / 2;
   scene.add(mesh);

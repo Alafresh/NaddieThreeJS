@@ -3,7 +3,7 @@ import gui from '../utils/debug';
 
 export const createLights = (scene, skyboxTexture) => {
   scene.background = skyboxTexture;
-  scene.fog = new THREE.Fog(0xe0e0e0, 10, 40);
+  scene.fog = new THREE.Fog(0x39626f, 10, 50);
 
   // * Lights
 
