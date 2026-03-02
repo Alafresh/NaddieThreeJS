@@ -39,16 +39,17 @@ Si deseas correr este proyecto en tu máquina local, sigue estos pasos:
 
 2. Navega al directorio del Proyecto:
 
-```bash
-cd NaddieThreeJS
-```
+   ```bash
+   cd NaddieThreeJS
+   ```
 
 3. Instalar dependencias:
 
-````bash
-npm i
+   ```bash
+   npm i
+   ```
 
 4. Iniciar el servidor local:
-```Bash
-npm run dev```
-````
+   ```bash
+   npm run dev
+   ```
