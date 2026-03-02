@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import gui from '../utils/debug';
 
 const textureLoader = new THREE.TextureLoader();
 
@@ -8,32 +7,32 @@ export const cargarTexturas = () => {
 
   const skins = [
     {
-      cara: '/Textures/DinoCaraAzul.png',
-      cuerpo: '/Textures/DinoCuerpoAzul.png',
+      face: '/Textures/DinoCaraAzul.png',
+      body: '/Textures/DinoCuerpoAzul.png',
     },
     {
-      cara: '/Textures/DinoCaraCorazones.png',
-      cuerpo: '/Textures/DinoCuerpoCorazones.png',
+      face: '/Textures/DinoCaraCorazones.png',
+      body: '/Textures/DinoCuerpoCorazones.png',
     },
     {
-      cara: '/Textures/DinoCaraEnojado.png',
-      cuerpo: '/Textures/DinoCuerpoDorado.png',
+      face: '/Textures/DinoCaraEnojado.png',
+      body: '/Textures/DinoCuerpoDorado.png',
     },
   ];
 
   skins.forEach((skin) => {
     // Cargamos la cara
-    const texCara = textureLoader.load(skin.cara);
+    const texCara = textureLoader.load(skin.face);
     texCara.flipY = false;
     texCara.colorSpace = THREE.SRGBColorSpace;
 
     // Cargamos el cuerpo
-    const texCuerpo = textureLoader.load(skin.cuerpo);
+    const texCuerpo = textureLoader.load(skin.body);
     texCuerpo.flipY = false;
     texCuerpo.colorSpace = THREE.SRGBColorSpace;
 
     // Guardamos el objeto ya procesado
-    skinsCargadas.push({ cara: texCara, cuerpo: texCuerpo });
+    skinsCargadas.push({ face: texCara, body: texCuerpo });
   });
 
   return skinsCargadas;
